@@ -3,6 +3,7 @@ const serviceDialogHtml=`
 <div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
   <div class="card">
     <h1 id="settingsTitle" style="margin-bottom:8px">⚙ 設定</h1>
+    <div class="setting-speed"><span>語音播放速度</span><div class="seg" id="speedSeg" role="group" aria-label="語音播放速度"><button data-r="1">1.0x</button><button data-r="0.7">0.7x</button></div></div>
     <div class="row" style="justify-content:flex-start">
       <button class="small on" id="sfxTog" aria-pressed="true" title="答題音效">🔔</button>
       <select id="voiceSel" class="voice" aria-label="語音聲線"><option value="">🎙️ 預設語音</option></select>
