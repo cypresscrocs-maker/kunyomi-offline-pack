@@ -129,5 +129,5 @@ function registerAction(name,fn){ACTIONS[name]=fn}
 function runAction(name,button,event){const fn=ACTIONS[name];if(fn)fn(button||null,event||null)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;runAction(b.dataset.act,b,e)});
 
-function resetSession(){stop();q1=null;popNext=false;kanaPopNext=false;SES1={n:0,ok:0,wrong:[]};DRILL=[];SUM1=false;
+function resetSession(){stop();q1=null;popNext=false;SES1={n:0,ok:0,wrong:[]};DRILL=[];SUM1=false;
  s2=newS2(0);s3={idx:0,reveal:false,def:false};s4={idx:0,reveal:false,def:false,syl:false};CAP={key:'',A:false,B:false,C:false}}

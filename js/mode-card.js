@@ -2,8 +2,8 @@
 /* ============ 共用 UI ============ */
 const barHtml=(i,n)=>`<div class="bar"><i style="width:${n?Math.round(i/n*100):0}%"></i></div>`;
 function illHtml(v,emoji){const p=popNext;popNext=false;return illustrationHtml(v,emoji,p)}
-function verbInfo(v,skipHead,animateKana){const c=v.collocation||{};
- const head=skipHead?'':`${kanaAnswerHtml(v.kana,animateKana)}<div class="romaji">${esc(v.romaji)}</div><div class="zh">${esc(v.zh)}</div>`;
+function verbInfo(v,skipHead){const c=v.collocation||{};
+ const head=skipHead?'':`${kanaAnswerHtml(v.kana)}<div class="romaji">${esc(v.romaji)}</div><div class="zh">${esc(v.zh)}</div>`;
  const coll=(c.jp||c.kana)?`<div class="label">固定搭配短句</div><div class="box dlg" style="margin:0"><div class="txt"><div class="jp" lang="ja">${esc(c.jp)}</div>
   <div class="sm">${esc(c.kana)}・${esc(c.romaji)}</div><div class="dlg-translation">${esc(c.zh)}</div></div><button class="small" data-act="playC">🔊</button></div>`:'';
  return head+coll}
@@ -87,7 +87,7 @@ const mkBtns=s=>`<div class="row mk"><button class="mk-no ${s==='unknown'?'on':'
  <button class="mk-some ${s==='some'?'on':''}" data-act="mark" data-v="some">🟡 有點熟</button>
  <button class="mk-yes ${s==='known'?'on':''}" data-act="mark" data-v="known">🟢 已記熟</button></div>`;
 function revealInfo(v,key,o){o=o||{};
- return`<div class="info">${verbInfo(v,o.skipHead,o.animateKana)}${o.playRow?playRow+coachHtml:''}${pairHtml(v)}${caps(v,key)}
+ return`<div class="info">${verbInfo(v,o.skipHead)}${o.playRow?playRow+coachHtml:''}${pairHtml(v)}${caps(v,key)}
  ${o.def&&v.jp_def?`<div class="label">日語解釋</div>${defHtml(v,true,true)}`:''}${o.dialogue?dlgHtml(v):''}${o.marks?mkBtns(statusOf(v.id)):''}</div>`}
 
 /* ============ 分頁 3 / 4 ============ */
@@ -96,36 +96,34 @@ function renderTab3(auto){const view=$('#view');
  const deck=deckOf(F3);
  if(!deck.length){view.innerHTML=`<div class="card">${filterBar(F3)}<div class="empty">此分類目前沒有卡片。</div></div>`;return}
  s3.idx=((s3.idx%deck.length)+deck.length)%deck.length;
- const v=deck[s3.idx],st=statusOf(v.id),rev=s3.reveal,animateKana=rev&&kanaPopNext;CTX={tab:3,verb:v,replay:vSp(v)};
- if(animateKana)kanaPopNext=false;
+ const v=deck[s3.idx],st=statusOf(v.id),rev=s3.reveal;CTX={tab:3,verb:v,replay:vSp(v)};
  view.innerHTML=`<div class="card">${filterBar(F3)}<div class="progress"><span>第 ${s3.idx+1} / ${deck.length} 張</span><span>${stTxt(st)}${isDue(v.id)?'<span class="due">📅 待複習</span>':''}</span></div>
  ${illHtml(v)}<div class="kanji ${rev?'':'mask'}" lang="ja">${rev?esc(v.kanji):'？'}</div>${playRow}${coachHtml}
  ${(!rev&&v.jp_def&&!s3.def)?'<div class="row"><button data-act="hdef">💡 聽日語提示</button></div>':''}
  ${(s3.def&&v.jp_def)?defHtml(v,true,rev):''}
  ${rev?'':'<div class="row"><button class="primary" data-act="rev">顯示答案（R）</button></div>'}
- ${rev?revealInfo(v,'3:'+v.id,{dialogue:true,marks:true,animateKana}):''}${navRow}</div>`;
+ ${rev?revealInfo(v,'3:'+v.id,{dialogue:true,marks:true}):''}${navRow}</div>`;
  if(auto)say(vSp(v))}
-function kanaAnswerHtml(text,animate){const chars=Array.from(String(text||''));
- const content=chars.map((c,i)=>`<span${animate?` style="animation-delay:${Math.min(i*.12,1.2)}s"`:''}>${esc(c)}</span>`).join('');
- return`<div class="kana kana-answer${animate?' kana-reveal':''}" lang="ja">${content}</div>`}
+function kanaAnswerHtml(text){const chars=Array.from(String(text||''));
+ const content=chars.map(c=>`<span>${esc(c)}</span>`).join('');
+ return`<div class="kana kana-answer" lang="ja">${content}</div>`}
 function renderTab4(){const view=$('#view');
  if(!DATA.verbs.length){view.innerHTML=emptyCard('題庫是空的，請先匯入題庫。');return}
  const deck=deckOf(F4);
  if(!deck.length){view.innerHTML=`<div class="card">${filterBar(F4)}<div class="empty">此分類目前沒有卡片。</div></div>`;return}
  s4.idx=((s4.idx%deck.length)+deck.length)%deck.length;
- const v=deck[s4.idx],st=statusOf(v.id),rev=s4.reveal,animateKana=rev&&kanaPopNext;CTX={tab:4,verb:v,replay:vSp(v)};
- if(animateKana)kanaPopNext=false;
+ const v=deck[s4.idx],st=statusOf(v.id),rev=s4.reveal;CTX={tab:4,verb:v,replay:vSp(v)};
  const sy=sylOf(v),hint=sy.length?[sy[0],...sy.slice(1).map(()=>'◯')].join('・'):'';
  const hints=rev?'':`<div class="row">${(v.jp_def&&!s4.def)?'<button data-act="hdef">💡 顯示日語解釋</button>':''}${(sy.length&&!s4.syl)?'<button data-act="hsyl">🔍 提示字首與音節</button>':''}</div>
  ${s4.def&&v.jp_def?defHtml(v,false,false):''}${s4.syl&&sy.length?`<div class="kana" style="letter-spacing:.2em" lang="ja">${esc(hint)}</div>`:''}`;
  view.innerHTML=`<div class="card">${filterBar(F4)}<div class="progress"><span>第 ${s4.idx+1} / ${deck.length} 張</span><span>${stTxt(st)}${isDue(v.id)?'<span class="due">📅 待複習</span>':''}</span></div>
  ${illHtml(v)}<div class="kanji" lang="ja">${esc(v.kanji)}</div>${rev?'':'<p class="hint">先在心裡唸出訓讀發音，再揭曉</p>'}${hints}
  ${rev?'':'<div class="row"><button class="primary" data-act="rev">確認發音並揭曉（R）</button></div>'}${coachHtml}
- ${rev?`<div class="info">${kanaAnswerHtml(v.kana,animateKana)}<div class="romaji">${esc(v.romaji)}</div><div class="zh">${esc(v.zh)}</div>
+ ${rev?`<div class="info">${kanaAnswerHtml(v.kana)}<div class="romaji">${esc(v.romaji)}</div><div class="zh">${esc(v.zh)}</div>
  ${playRow}${verbInfo(v,true)}${pairHtml(v)}${caps(v,'4:'+v.id)}${v.jp_def?`<div class="label">日語解釋</div>${defHtml(v,true,true)}`:''}${dlgHtml(v)}${mkBtns(st)}</div>`:''}${navRow}</div>`}
 
 function setFilter(f){if(tab===3){F3=f;LS.set('k2_f3',F3);s3={idx:0,reveal:false,def:false};renderTab3(true)}else if(tab===4){F4=f;LS.set('k2_f4',F4);stop();s4={idx:0,reveal:false,def:false,syl:false};renderTab4()}}
-function reveal(){if(tab===3&&CTX.verb&&!s3.reveal){s3.reveal=true;popNext=true;kanaPopNext=true;renderTab3(false);say(vSp(CTX.verb))}else if(tab===4&&CTX.verb&&!s4.reveal){const v=CTX.verb;s4.reveal=true;popNext=true;kanaPopNext=true;renderTab4();chain([{text:vSp(v),rate:RATE},{pause:1500,note:'🎤 自我確認發音...'},{text:cSp(v),rate:RATE,note:'🔊 固定搭配'}])}}
+function reveal(){if(tab===3&&CTX.verb&&!s3.reveal){s3.reveal=true;popNext=true;renderTab3(false);say(vSp(CTX.verb))}else if(tab===4&&CTX.verb&&!s4.reveal){const v=CTX.verb;s4.reveal=true;popNext=true;renderTab4();chain([{text:vSp(v),rate:RATE},{pause:1500,note:'🎤 自我確認發音...'},{text:cSp(v),rate:RATE,note:'🔊 固定搭配'}])}}
 function markCur(val){const v=CTX.verb;if(!v)return;markVerb(v,val);if(tab===3){if(!deckOf(F3).some(x=>x.id===v.id)){s3.reveal=false;s3.def=false;renderTab3(true)}else renderTab3(false)}else if(tab===4){if(!deckOf(F4).some(x=>x.id===v.id)){stop();s4.reveal=false;s4.def=false;s4.syl=false}renderTab4()}}
 function goCard(d){if(tab===3){s3.idx+=d;s3.reveal=false;s3.def=false;renderTab3(true)}else if(tab===4){stop();s4.idx+=d;s4.reveal=false;s4.def=false;s4.syl=false;renderTab4()}}
 registerAction('flt',b=>setFilter(b.dataset.flt));registerAction('rev',()=>reveal());

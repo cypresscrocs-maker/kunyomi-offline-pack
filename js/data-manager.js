@@ -54,7 +54,7 @@ let RATE=LS.get('k2_rate',1),VOICE=LS.get('k2_voice',''),FS=LS.get('k2_fs','m'),
 let F3=LS.get('k2_f3','all'),F4=LS.get('k2_f4','all'),STAGE=LS.get('k2_stage',0),MANUAL=LS.get('k2_unlock',{});
 const MOTION_DEFAULT=true;
 let tab=LS.get('k2_tab',1),S2RO=LS.get('k2_ro',false),SFX=LS.get('k2_sfx',true),MOTION=LS.get('k2_motion',MOTION_DEFAULT);
-let popNext=false,kanaPopNext=false,CAP={key:'',A:false,B:false,C:false},CTX={};
+let popNext=false,CAP={key:'',A:false,B:false,C:false},CTX={};
 let q1=null,SES1={n:0,ok:0,wrong:[]},DRILL=[],SUM1=false;
 const newS2=si=>({si,i:0,score:0,stage:1,answered:false,picked:null,opts:null,done:false});
 let s2=newS2(0),s3={idx:0,reveal:false,def:false},s4={idx:0,reveal:false,def:false,syl:false};

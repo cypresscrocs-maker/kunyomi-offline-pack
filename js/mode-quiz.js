@@ -6,7 +6,7 @@ function newQ1(){const dp=drillPool(),vs=dp||stageVerbs(STAGE);if(!vs.length){q1
  const verb=pickW(pool)||pool[0];
  q1={verb,options:shuffle([verb.kanji,...distract(verb,3)]),tiles:tiles(verb),answered:false,picked:null,typed:'',wrong:0,result:'',note:'',noteSame:false}}
 function recSess(mode,n,ok){if(!n)return;SESS.push({at:Date.now(),mode,n,ok});if(SESS.length>20)SESS=SESS.slice(-20);saveSess()}
-function ansQ1(ok,skip){q1.answered=true;q1.result=ok?'ok':(skip?'skip':'ng');kanaPopNext=true;SES1.n++;
+function ansQ1(ok,skip){q1.answered=true;q1.result=ok?'ok':(skip?'skip':'ng');SES1.n++;
  if(ok){SES1.ok++;popNext=true;sfx('ok');srsOk(q1.verb.id);if(DRILL.length)DRILL=DRILL.filter(i=>i!==q1.verb.id);live('答對了！'+q1.verb.kanji)}
  else{SES1.wrong.push(q1.verb.id);sfx('ng');srsNg(q1.verb.id);live(skip?'已顯示答案':'答錯了，正解是'+q1.verb.kanji)}
  refresh();stageBar()}
@@ -14,8 +14,7 @@ function renderTab1(auto){const view=$('#view');
  if(!stageVerbs(STAGE).length&&!drillPool()){view.innerHTML=emptyCard('題庫是空的，請先匯入題庫。');return}
  if(SUM1){renderSum();return}
  if(!q1)newQ1();if(!q1){renderSum();return}
- const{verb,answered}=q1,dict=M1==='dict',blind=dict&&!answered,animateKana=answered&&kanaPopNext;
- if(animateKana)kanaPopNext=false;
+ const{verb,answered}=q1,dict=M1==='dict',blind=dict&&!answered;
  CTX={tab:1,verb,replay:vSp(verb)};
  const seg=`<div class="seg full"><button data-act="m1" data-m="choice" class="${!dict?'on':''}">選擇題</button><button data-act="m1" data-m="dict" class="${dict?'on':''}">聽寫拼字</button></div>`;
  const sb=`<div class="progress"><span>${DRILL.length?'🎯 錯題重練（剩 '+DRILL.length+'）':'本輪 '+SES1.n+' / 10 題'}</span><span>答對 ${SES1.ok}</span></div>${barHtml(SES1.n,10)}`;
@@ -32,7 +31,7 @@ function renderTab1(auto){const view=$('#view');
   ${answered?`<div class="info">${tail}<div class="row"><button class="primary" data-act="next">下一題 ⏎</button></div></div>`:''}`}
  const mean=blind?(verb.jp_def?defHtml(verb,true,false):(verb.zh?`<div class="box defbox"><span>提示：${esc(verb.zh)}</span></div>`:'')):(verb.jp_def?defHtml(verb,true,answered):'');
  view.innerHTML=`<div class="card">${seg}${sb}<p class="hint">${answered?'':(dict?'看圖與日語解釋，憑記憶拼出讀音（作答前不播放發音）':'聽發音，看插圖動作，選出對應的漢字')}</p>
- ${illHtml(verb)}${blind?'':playRow+coachHtml}${dict&&answered?`<div class="info"><div class="kanji" lang="ja">${esc(verb.kanji)}</div>${verbInfo(verb,false,animateKana)}</div>`:''}${!dict&&answered?`<div class="info">${verbInfo(verb,false,animateKana)}</div>`:''}${mean}${body}</div>`;
+ ${illHtml(verb)}${blind?'':playRow+coachHtml}${dict&&answered?`<div class="info"><div class="kanji" lang="ja">${esc(verb.kanji)}</div>${verbInfo(verb,false)}</div>`:''}${!dict&&answered?`<div class="info">${verbInfo(verb,false)}</div>`:''}${mean}${body}</div>`;
  if(!dict&&answered)view.querySelectorAll('.opts button').forEach(b=>{
   if(b.dataset.k===verb.kanji)b.classList.add('correct');
   if(b.dataset.k===q1.picked&&q1.picked!==verb.kanji)b.classList.add('wrong')});

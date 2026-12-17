@@ -18,23 +18,41 @@ function syncMotion(){const b=$('#artTog');b.textContent=MOTION?'🎬 動畫':'�
 const HAS=('speechSynthesis'in window)&&typeof window.SpeechSynthesisUtterance!=='undefined';
 const synth=HAS?window.speechSynthesis:null;
 let token=0,jaVoice=null,curA=null,curD=null,vsig='',noJa=false,broken=false,gen=0,spN=0;
-let kanaPlaybackId=0,kanaPlaybackTimers=[],kanaPlaybackAnimations=[];
+let kanaPlaybackId=0,kanaPlaybackQueue=[],kanaPlaybackAnimations=[],kanaPlaybackActive=false,kanaPlaybackWaiters=[];
 const syncSp=()=>document.body.classList.toggle('speaking',spN>0);
-function clearKanaPlayback(){kanaPlaybackId++;kanaPlaybackTimers.forEach(clearTimeout);kanaPlaybackTimers=[];
- kanaPlaybackAnimations.forEach(animation=>animation.cancel());kanaPlaybackAnimations=[]}
-function animateKanaPlayback(text,rate,duration){clearKanaPlayback();const target=String(text||'').trim();if(!target)return;
+function settleKanaPlaybackWaiters(){if(kanaPlaybackActive||kanaPlaybackQueue.length)return;
+ kanaPlaybackWaiters.splice(0).forEach(resolve=>resolve())}
+function clearKanaPlayback(){kanaPlaybackId++;kanaPlaybackQueue=[];kanaPlaybackActive=false;
+ kanaPlaybackAnimations.forEach(animation=>animation.cancel());kanaPlaybackAnimations=[];settleKanaPlaybackWaiters()}
+function waitForKanaPlayback(){return kanaPlaybackActive||kanaPlaybackQueue.length?
+ new Promise(resolve=>kanaPlaybackWaiters.push(resolve)):Promise.resolve()}
+function playNextKana(){if(kanaPlaybackActive)return;
+ while(kanaPlaybackQueue.length){const{span,run}=kanaPlaybackQueue.shift();
+  if(run!==kanaPlaybackId||!span.isConnected||document.body.classList.contains('art-still'))continue;
+  const illbox=document.querySelector('.illbox'),frame=illbox&&illbox.getBoundingClientRect(),source=span.getBoundingClientRect();
+  const scale=frame&&span.offsetWidth&&span.offsetHeight?
+   Math.max(1,Math.min((frame.width-24)/span.offsetWidth,(frame.height-24)/span.offsetHeight)):4;
+  const dx=frame?frame.left+frame.width/2-(source.left+source.width/2):0;
+  const dy=frame?frame.top+frame.height/2-(source.top+source.height/2):0;
+  const original='translate(0px, 0px) scale(1)',enlarged=`translate(${dx}px, ${dy}px) scale(${scale})`;
+  const animation=span.animate([{transform:original,offset:0},{transform:enlarged,offset:.45},
+   {transform:enlarged,offset:.58},{transform:original,offset:1}],{duration:1600,easing:'ease-in-out',fill:'both'});
+  kanaPlaybackActive=true;kanaPlaybackAnimations.push(animation);
+  animation.onfinish=()=>{kanaPlaybackAnimations=kanaPlaybackAnimations.filter(item=>item!==animation);
+   if(run!==kanaPlaybackId)return;kanaPlaybackActive=false;playNextKana()};
+  return}
+ settleKanaPlaybackWaiters()}
+function animateKanaPlayback(text,rate,duration){const target=String(text||'').trim();if(!target)return;
  const kanaNode=$$('.kana-answer').find(el=>el.textContent===target);
  const sentenceNode=kanaNode?null:$$('.sentence').find(el=>el.textContent===target);
  const mark=sentenceNode&&sentenceNode.querySelector('mark[data-start]');
  const node=kanaNode||mark;if(!node)return;
  const spans=Array.from(node.children),displayText=kanaNode?target:mark.textContent;
- const count=Array.from(target).length,start=kanaNode?0:(Number(mark.dataset.start)||0);
+ const count=Array.from(target).length;
  if(spans.length!==Array.from(displayText).length||!count)return;
- const run=++kanaPlaybackId,total=Number.isFinite(duration)&&duration>0?duration:Math.max(450,count*190/(rate||1));
- const step=Math.max(95,total/count);
- spans.forEach((span,i)=>{kanaPlaybackTimers.push(setTimeout(()=>{if(run!==kanaPlaybackId||document.body.classList.contains('art-still'))return;
-  kanaPlaybackAnimations.push(span.animate([{opacity:0,transform:'scale(.55)'},{opacity:1,transform:'scale(4)',offset:.65},
-   {opacity:1,transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.2,1.5,.4,1)',fill:'both'}))},(start+i)*step))})}
+ const run=kanaPlaybackId;
+ spans.forEach(span=>kanaPlaybackQueue.push({span,run}));
+ playNextKana()}
 function buildSel(ja){const s=$('#voiceSel');if(!s)return;if(!synth){s.hidden=true;return}
  const sg=ja.map(v=>v.name).join('|');
  if(sg!==vsig){vsig=sg;s.innerHTML='<option value="">🎙️ 預設語音</option>'+ja.map(v=>`<option value="${esc(v.name)}">${esc(v.name)}</option>`).join('')}
@@ -68,8 +86,9 @@ function raw0(text,rate,onStart){if(!synth||broken||!jaVoice){
   u.onerror=e=>{const r=e&&e.error;(r==='interrupted'||r==='canceled')?ok():fail()};
   try{synth.resume()}catch(e){}synth.speak(u)})}
 function raw(text,rate){const g0=gen;spN++;syncSp();let end=false,guard=null;
- const fin=()=>{if(end)return;end=true;clearTimeout(guard);if(g0===gen){spN=Math.max(0,spN-1);syncSp();clearKanaPlayback()}};
- guard=setTimeout(fin,15000);return raw0(text,rate,duration=>animateKanaPlayback(text,rate,duration)).then(fin,fin)}
+ const fin=()=>{if(end)return;end=true;clearTimeout(guard);if(g0===gen){spN=Math.max(0,spN-1);syncSp()}};
+ guard=setTimeout(fin,15000);
+ return raw0(text,rate,duration=>animateKanaPlayback(text,rate,duration)).then(fin,fin).then(()=>waitForKanaPlayback())}
 function coach(m){const e=$('#coach');if(!e)return;e.textContent=m||'';e.hidden=!m}
 function stop(){token++;gen++;spN=0;syncSp();clearKanaPlayback();if(synth)try{synth.cancel()}catch(e){}
  if(curA){const a=curA,d=curD;try{a.pause()}catch(e){}if(d)d()}coach('')}

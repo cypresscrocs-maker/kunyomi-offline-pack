@@ -1,4 +1,4 @@
-const CACHE_NAME = "kunyomi-trainer-v7";
+const CACHE_NAME = "kunyomi-trainer-v8";
 const CORE_ASSETS = [
 	"./",
 	"./index.html",

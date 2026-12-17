@@ -89,9 +89,6 @@ body.speaking .illbox::after{animation:ring 1.3s ease-out .65s infinite}
 .kana{font-size:calc(23px*var(--fs));text-align:center;color:var(--sky-d);font-weight:700}
 .kana-answer{font-size:calc(36px*var(--fs));line-height:1.4;overflow-wrap:anywhere}
 .kana-answer>span{display:inline-block}
-.kana-reveal>span{display:inline-block;animation:kana-pop .42s cubic-bezier(.2,1.5,.4,1) both}
-@keyframes kana-pop{0%{opacity:0;transform:scale(.55)}65%{opacity:1;transform:scale(4)}100%{opacity:1;transform:scale(1)}}
-body.art-still .kana-reveal>span{animation:none!important}
 .romaji{text-align:center;color:var(--muted);font-size:calc(13.5px*var(--fs-secondary));letter-spacing:.05em}
 .zh{text-align:center;font-size:calc(17px*var(--fs));margin:3px 0 10px;font-weight:600}
 .label{font-size:calc(11.5px*var(--fs-secondary));color:var(--muted);margin:12px 0 5px;letter-spacing:.1em;font-weight:700}
