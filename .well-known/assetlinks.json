@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "dev.workers.cypress_crocs.yellow_resonance_4022.twa",
+        "sha256_cert_fingerprints": ["36:4B:D7:AB:02:B9:00:E0:2D:D4:70:BF:6D:EC:E7:2A:78:44:8C:E2:42:59:0D:28:34:7E:21:26:E4:0E:29:E5"]
+      }
+    }]

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bgBadge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7FC4E8"/>
+      <stop offset="100%" stop-color="#B49AD8"/>
+    </linearGradient>
+    <linearGradient id="pillGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFC94D"/>
+      <stop offset="100%" stop-color="#FF7A6B"/>
+    </linearGradient>
+  </defs>
+  <!-- Full-bleed warm washi background for maskable safe-zone compliance -->
+  <rect width="512" height="512" fill="#F7F2E4"/>
+  <!-- Centered rounded badge inside 80% safe zone -->
+  <rect x="74" y="74" width="364" height="364" rx="92" fill="url(#bgBadge)" stroke="#4A3B32" stroke-width="11"/>
+  <!-- Soft highlight arc -->
+  <path d="M126 112C176 92 256 90 326 104" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity="0.45"/>
+  <!-- Mascot character -->
+  <circle cx="256" cy="242" r="92" fill="#FFE0C4" stroke="#4A3B32" stroke-width="12"/>
+  <path d="M163 230C166 108 346 108 349 230C328 188 292 174 256 174C220 174 184 188 163 230Z" fill="#4A3B32"/>
+  <circle cx="224" cy="246" r="11" fill="#3A2E27"/>
+  <circle cx="288" cy="246" r="11" fill="#3A2E27"/>
+  <circle cx="220" cy="242" r="4" fill="#FFFFFF"/>
+  <circle cx="284" cy="242" r="4" fill="#FFFFFF"/>
+  <circle cx="196" cy="272" r="16" fill="#FF9FA8" opacity="0.88"/>
+  <circle cx="316" cy="272" r="16" fill="#FF9FA8" opacity="0.88"/>
+  <path d="M234 280Q256 304 278 280" fill="none" stroke="#4A3B32" stroke-width="10" stroke-linecap="round"/>
+  <!-- Sound wave sparkles beside mascot -->
+  <path d="M368 188C384 202 384 228 368 242" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity="0.9"/>
+  <path d="M388 172C412 196 412 234 388 258" fill="none" stroke="#FFC94D" stroke-width="10" stroke-linecap="round"/>
+  <!-- Flashcard / Verb Card Pill (100% pure vector, no system font dependency) -->
+  <rect x="166" y="324" width="180" height="70" rx="24" fill="#FFFFFF" stroke="#4A3B32" stroke-width="10"/>
+  <circle cx="204" cy="359" r="17" fill="url(#pillGold)"/>
+  <path d="M199 351L213 359L199 367Z" fill="#FFFFFF"/>
+  <!-- Stylized vector kanji/kana lines on card -->
+  <path d="M238 349H316" fill="none" stroke="#4A3B32" stroke-width="10" stroke-linecap="round"/>
+  <path d="M238 371H292" fill="none" stroke="#4E9FC9" stroke-width="10" stroke-linecap="round"/>
+</svg>

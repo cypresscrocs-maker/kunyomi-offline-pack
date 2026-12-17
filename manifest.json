@@ -1,0 +1,45 @@
+{
+  "id": "./",
+  "name": "訓讀動詞訓練器",
+  "short_name": "訓讀動詞",
+  "description": "純靜態離線版日語訓讀動詞與音漢字訓練器，包含動作插圖、連貫故事、聽寫拼字與 SRS 複習統計。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F7F2E4",
+  "theme_color": "#F7F2E4",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237FC4E8'/%3E%3Cstop offset='100%25' stop-color='%23B49AD8'/%3E%3C/linearGradient%3E%3ClinearGradient id='p' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FFC94D'/%3E%3Cstop offset='100%25' stop-color='%23FF7A6B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' fill='%23F7F2E4'/%3E%3Crect x='74' y='74' width='364' height='364' rx='92' fill='url(%23g)' stroke='%234A3B32' stroke-width='11'/%3E%3Cpath d='M126 112C176 92 256 90 326 104' fill='none' stroke='%23FFF' stroke-width='10' stroke-linecap='round' opacity='.45'/%3E%3Ccircle cx='256' cy='242' r='92' fill='%23FFE0C4' stroke='%234A3B32' stroke-width='12'/%3E%3Cpath d='M163 230C166 108 346 108 349 230C328 188 292 174 256 174C220 174 184 188 163 230Z' fill='%234A3B32'/%3E%3Ccircle cx='224' cy='246' r='11' fill='%233A2E27'/%3E%3Ccircle cx='288' cy='246' r='11' fill='%233A2E27'/%3E%3Ccircle cx='220' cy='242' r='4' fill='%23FFF'/%3E%3Ccircle cx='284' cy='242' r='4' fill='%23FFF'/%3E%3Ccircle cx='196' cy='272' r='16' fill='%23FF9FA8' opacity='.88'/%3E%3Ccircle cx='316' cy='272' r='16' fill='%23FF9FA8' opacity='.88'/%3E%3Cpath d='M234 280Q256 304 278 280' fill='none' stroke='%234A3B32' stroke-width='10' stroke-linecap='round'/%3E%3Cpath d='M368 188C384 202 384 228 368 242' fill='none' stroke='%23FFF' stroke-width='10' stroke-linecap='round' opacity='.9'/%3E%3Cpath d='M388 172C412 196 412 234 388 258' fill='none' stroke='%23FFC94D' stroke-width='10' stroke-linecap='round'/%3E%3Crect x='166' y='324' width='180' height='70' rx='24' fill='%23FFF' stroke='%234A3B32' stroke-width='10'/%3E%3Ccircle cx='204' cy='359' r='17' fill='url(%23p)'/%3E%3Cpath d='M199 351L213 359L199 367Z' fill='%23FFF'/%3E%3Cpath d='M238 349H316' fill='none' stroke='%234A3B32' stroke-width='10' stroke-linecap='round'/%3E%3Cpath d='M238 371H292' fill='none' stroke='%234E9FC9' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
