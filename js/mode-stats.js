@@ -13,7 +13,7 @@ function renderTab5(){const view=$('#view');CTX={tab:5};
   return`<button class="weak" data-act="focus" data-id="${esc(v.id)}"><span class="wk" lang="ja">${esc(v.kanji)}</span><span class="wb"><i style="width:${p}%"></i></span><span class="wp">${p}%・${s.seen} 次${isDue(v.id)?' 📅':''}</span></button>`}).join('')
   :'<div class="empty" style="padding:14px 0">還沒有作答紀錄。去「聽音辨漢字」練一輪吧！</div>';
  const sessRows=SESS.length?SESS.slice(-8).reverse().map(s=>{const d=new Date(s.at),p=n=>String(n).padStart(2,'0');
-  const m={quiz:'聽音辨漢字',drill:'錯題重練',story:'連貫故事'}[s.mode]||s.mode;
+  const m={quiz:'聽音辨漢字',drill:'錯題重練',free:'自由練習',story:'連貫故事'}[s.mode]||s.mode;
   return`<div class="sess"><span>${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}・${m}</span><span>${s.ok}/${s.n}（${s.n?Math.round(s.ok/s.n*100):0}%）</span></div>`}).join('')
   :'<div class="empty" style="padding:14px 0">尚無學習場次。</div>';
  view.innerHTML=`<div class="card"><div class="statgrid">

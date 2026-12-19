@@ -1,4 +1,4 @@
-const CACHE_NAME = "kunyomi-trainer-v8";
+const CACHE_NAME = "kunyomi-trainer-v29";
 const CORE_ASSETS = [
 	"./",
 	"./index.html",
@@ -44,7 +44,29 @@ const CORE_ASSETS = [
 	"./img/v_025_hairu_small.jpg",
 	"./img/v_026_deru_small.jpg",
 	"./img/v_027_noru_small.jpg",
-	"./img/v_028_oriru_small.jpg"
+	"./img/v_028_oriru_small.jpg",
+	"./img/v_029_aruku_small.jpg",
+	"./img/v_030_hashiru_small.jpg",
+	"./img/v_031_asobu_small.jpg",
+	"./img/v_032_iu_small.jpg",
+	"./img/v_033_omou_small.jpg",
+	"./img/v_034_shiru_small.jpg",
+	"./img/v_035_tatsu_small.jpg",
+	"./img/v_036_suwaru_small.jpg",
+	"./img/v_037_sumu_small.jpg",
+	"./img/v_038_oyogu_small.jpg",
+	"./img/v_039_arau_small.jpg",
+	"./img/v_040_oshieru_small.jpg",
+	"./img/v_041_narau_small.jpg",
+	"./img/v_042_yobu_small.jpg",
+	"./img/v_043_shinu_small.jpg",
+	"./img/v_044_kiru_small.jpg",
+	"./img/v_045_kiru_small.jpg",
+	"./img/v_046_tsuku_small.jpg",
+	"./img/v_047_suru_small.jpg",
+	"./img/v_048_wakaru_small.jpg",
+	"./img/v_049_utau_small.jpg",
+	"./img/v_050_osu_small.jpg"
 ];
 self.addEventListener("install", (event) => {
 	event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS.map((asset) => new Request(asset, { cache: "reload" }))).then(() => self.skipWaiting())));

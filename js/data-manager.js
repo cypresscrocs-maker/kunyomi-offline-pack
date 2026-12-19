@@ -13,31 +13,10 @@ V('v_003','go','🚶','行く','いく','iku','去','五段','今いる場所か
 ],
 stories:[
 {title:'平凡的一天',steps:[
-{emoji:'🍞',sentence_jp:'毎朝、パンを食べました。',blank_sentence:'毎朝、パンを＿＿＿。',target_kanji:'食べる',dict_form:'食べる',used_form:'食べました',options:['食べる','飲む','見る','行く'],zh:'每天早上吃了麵包。',romaji:'Maiasa, pan o tabemashita.'},
-{emoji:'🏢',sentence_jp:'八時に会社へ行きます。',blank_sentence:'八時に会社へ＿＿＿。',target_kanji:'行く',dict_form:'行く',used_form:'行きます',options:['行く','見る','食べる','飲む'],zh:'八點去公司。',romaji:'Hachiji ni kaisha e ikimasu.'},
-{emoji:'🍵',sentence_jp:'仕事のあとで、お茶を飲みました。',blank_sentence:'仕事のあとで、お茶を＿＿＿。',target_kanji:'飲む',dict_form:'飲む',used_form:'飲みました',options:['飲む','食べる','行く','見る'],zh:'下班後喝了茶。',romaji:'Shigoto no ato de, ocha o nomimashita.'},
-{emoji:'🎬',sentence_jp:'夜は家で映画を見ました。',blank_sentence:'夜は家で映画を＿＿＿。',target_kanji:'見る',dict_form:'見る',used_form:'見ました',options:['見る','行く','飲む','食べる'],zh:'晚上在家看了電影。',romaji:'Yoru wa ie de eiga o mimashita.'}]},
-{title:'週末的約會',steps:[
-{emoji:'⏰',sentence_jp:'朝七時に起きました。',blank_sentence:'朝七時に＿＿＿。',target_kanji:'起きる',dict_form:'起きる',used_form:'起きました',options:['起きる','寝る','帰る','出る'],zh:'早上七點起床。',romaji:'Asa shichiji ni okimashita.'},
-{emoji:'🤝',sentence_jp:'駅で友達に会いました。',blank_sentence:'駅で友達に＿＿＿。',target_kanji:'会う',dict_form:'会う',used_form:'会いました',options:['会う','待つ','話す','行く'],zh:'在車站見了朋友。',romaji:'Eki de tomodachi ni aimashita.'},
-{emoji:'🗣️',sentence_jp:'たくさん話しました。',blank_sentence:'たくさん＿＿＿。',target_kanji:'話す',dict_form:'話す',used_form:'話しました',options:['話す','聞く','読む','言う'],zh:'聊了很多。',romaji:'Takusan hanashimashita.'},
-{emoji:'📚',sentence_jp:'新しい本を買いました。',blank_sentence:'新しい本を＿＿＿。',target_kanji:'買う',dict_form:'買う',used_form:'買いました',options:['買う','売る','読む','書く'],zh:'買了新書。',romaji:'Atarashii hon o kaimashita.'},
-{emoji:'🍱',sentence_jp:'一緒に昼ご飯を食べました。',blank_sentence:'一緒に昼ご飯を＿＿＿。',target_kanji:'食べる',dict_form:'食べる',used_form:'食べました',options:['食べる','飲む','作る','見る'],zh:'一起吃了午餐。',romaji:'Issho ni hirugohan o tabemashita.'},
-{emoji:'🏠',sentence_jp:'六時に家へ帰りました。',blank_sentence:'六時に家へ＿＿＿。',target_kanji:'帰る',dict_form:'帰る',used_form:'帰りました',options:['帰る','行く','来る','出る'],zh:'六點回家了。',romaji:'Rokuji ni ie e kaerimashita.'}]},
-{title:'忙碌的早晨',steps:[
-{emoji:'☕',sentence_jp:'コーヒーを飲みました。',blank_sentence:'コーヒーを＿＿＿。',target_kanji:'飲む',dict_form:'飲む',used_form:'飲みました',options:['飲む','食べる','作る','買う'],zh:'喝了咖啡。',romaji:'Koohii o nomimashita.'},
-{emoji:'📺',sentence_jp:'ニュースを見ました。',blank_sentence:'ニュースを＿＿＿。',target_kanji:'見る',dict_form:'見る',used_form:'見ました',options:['見る','聞く','読む','話す'],zh:'看了新聞。',romaji:'Nyuusu o mimashita.'},
-{emoji:'🚪',sentence_jp:'八時に家を出ました。',blank_sentence:'八時に家を＿＿＿。',target_kanji:'出る',dict_form:'出る',used_form:'出ました',options:['出る','入る','帰る','行く'],zh:'八點出了門。',romaji:'Hachiji ni ie o demashita.'},
-{emoji:'🚃',sentence_jp:'電車に乗りました。',blank_sentence:'電車に＿＿＿。',target_kanji:'乗る',dict_form:'乗る',used_form:'乗りました',options:['乗る','降りる','待つ','走る'],zh:'搭了電車。',romaji:'Densha ni norimashita.'},
-{emoji:'📍',sentence_jp:'九時に会社に着きました。',blank_sentence:'九時に会社に＿＿＿。',target_kanji:'着く',dict_form:'着く',used_form:'着きました',options:['着く','行く','来る','出る'],zh:'九點到了公司。',romaji:'Kuji ni kaisha ni tsukimashita.'},
-{emoji:'💼',sentence_jp:'今日よく働きました。',blank_sentence:'今日よく＿＿＿。',target_kanji:'働く',dict_form:'働く',used_form:'働きました',options:['働く','休む','遊ぶ','寝る'],zh:'今天很努力地工作了。',romaji:'Kyou yoku hatarakimashita.'}]},
-{title:'學習日',steps:[
-{emoji:'📝',sentence_jp:'先生に日本語を習いました。',blank_sentence:'先生に日本語を＿＿＿。',target_kanji:'習う',dict_form:'習う',used_form:'習いました',options:['習う','教える','話す','聞く'],zh:'跟老師學了日語。',romaji:'Sensei ni nihongo o naraimashita.'},
-{emoji:'📖',sentence_jp:'漢字の本を読みました。',blank_sentence:'漢字の本を＿＿＿。',target_kanji:'読む',dict_form:'読む',used_form:'読みました',options:['読む','書く','見る','買う'],zh:'讀了漢字書。',romaji:'Kanji no hon o yomimashita.'},
-{emoji:'✍️',sentence_jp:'ノートに漢字を書きました。',blank_sentence:'ノートに漢字を＿＿＿。',target_kanji:'書く',dict_form:'書く',used_form:'書きました',options:['書く','読む','見る','取る'],zh:'在筆記本上寫了漢字。',romaji:'Nooto ni kanji o kakimashita.'},
-{emoji:'💡',sentence_jp:'意味が分かりました。',blank_sentence:'意味が＿＿＿。',target_kanji:'分かる',dict_form:'分かる',used_form:'分かりました',options:['分かる','知る','思う','言う'],zh:'明白了意思。',romaji:'Imi ga wakarimashita.'},
-{emoji:'👩‍🏫',sentence_jp:'友達に教えてあげました。',blank_sentence:'友達に＿＿＿あげました。',target_kanji:'教える',dict_form:'教える',used_form:'教えて',options:['教える','習う','呼ぶ','待つ'],zh:'教了朋友。',romaji:'Tomodachi ni oshiete agemashita.'},
-{emoji:'🍵',sentence_jp:'少し休みました。',blank_sentence:'少し＿＿＿。',target_kanji:'休む',dict_form:'休む',used_form:'休みました',options:['休む','働く','寝る','遊ぶ'],zh:'休息了一下。',romaji:'Sukoshi yasumimashita.'}]}]
+{emoji:'🍞',sentence_jp:'毎朝、パンを食べました。',blank_sentence:'毎朝、パンを＿＿＿。',target_kanji:'食べる',dict_form:'食べる',used_form:'食べました',options:['食べる','飲む','行く'],zh:'每天早上吃了麵包。',romaji:'Maiasa, pan o tabemashita.'},
+{emoji:'🏢',sentence_jp:'八時に会社へ行きます。',blank_sentence:'八時に会社へ＿＿＿。',target_kanji:'行く',dict_form:'行く',used_form:'行きます',options:['行く','食べる','飲む'],zh:'八點去公司。',romaji:'Hachiji ni kaisha e ikimasu.'},
+{emoji:'🍵',sentence_jp:'仕事のあとで、お茶を飲みました。',blank_sentence:'仕事のあとで、お茶を＿＿＿。',target_kanji:'飲む',dict_form:'飲む',used_form:'飲みました',options:['飲む','食べる','行く'],zh:'下班後喝了茶。',romaji:'Shigoto no ato de, ocha o nomimashita.'}]}
+]
 };
 const INLINE_ASSOC_RAW=`食べる|たべる|食べ物,たべもの,食物;食べ方,たべかた,吃法;食べ過ぎ,たべすぎ,吃太多
 飲む|のむ|飲み物,のみもの,飲料;飲み水,のみみず,飲用水;飲み会,のみかい,喝酒聚會
@@ -55,8 +34,8 @@ let F3=LS.get('k2_f3','all'),F4=LS.get('k2_f4','all'),STAGE=LS.get('k2_stage',0)
 const MOTION_DEFAULT=true;
 let tab=LS.get('k2_tab',1),S2RO=LS.get('k2_ro',false),SFX=LS.get('k2_sfx',true),MOTION=LS.get('k2_motion',MOTION_DEFAULT);
 let popNext=false,CAP={key:'',A:false,B:false,C:false},CTX={};
-let q1=null,SES1={n:0,ok:0,wrong:[]},DRILL=[],SUM1=false;
-const newS2=si=>({si,i:0,score:0,stage:1,answered:false,picked:null,opts:null,done:false});
+let q1=null,SES1={n:0,ok:0,wrong:[]},DRILL=[],SUM1=false,Q1USED=new Set(),Q1SKIPPED=new Set(),REQUEUE=[],FREEPRACTICE=false;
+const newS2=si=>({si,i:0,score:0,stage:1,answered:false,picked:null,opts:null,done:false,revealed:[]});
 let s2=newS2(0),s3={idx:0,reveal:false,def:false},s4={idx:0,reveal:false,def:false,syl:false};
 function normalize(raw,strict){
  if(!raw||typeof raw!=='object'||Array.isArray(raw))throw new Error('格式錯誤：最外層必須是物件');
@@ -116,13 +95,17 @@ const saveSess=()=>LS.set('k2_sess',SESS.slice(-20));
 
 /* ============ SRS ============ */
 const DAY=864e5,INT=[0,1,3,7,21,45],BOXL=['新・還不熟','＋1 天','＋3 天','＋7 天','＋21 天','＋45 天'];
-function srsOf(id){if(!SRS[id])SRS[id]={box:PROG[id]==='known'?3:PROG[id]==='some'?1:0,seen:0,ok:0,ng:0,streak:0,last:0,due:0};return SRS[id]}
-const isDue=id=>srsOf(id).due<=Date.now();
+function srsOf(id){if(!SRS[id]){const box=PROG[id]==='known'?3:PROG[id]==='some'?1:0;
+ SRS[id]={box,seen:0,ok:0,ng:0,streak:0,last:0,due:box?Date.now()+INT[box]*DAY:0}}
+ const s=SRS[id];if(!s.due){
+  if(s.seen>0&&s.box===0&&s.ng>0)s.due=s.last||Date.now();
+  else if((PROG[id]==='known'||PROG[id]==='some')&&s.box>0)s.due=Date.now()+INT[s.box]*DAY}
+ return s}
+const isDue=id=>{const due=srsOf(id).due;return due>0&&due<=Date.now()};
 function srsOk(id){const s=srsOf(id);s.seen++;s.ok++;s.streak++;s.box=Math.min(5,s.box+1);s.last=Date.now();s.due=s.last+INT[s.box]*DAY;
  if(PROG[id]!=='known')PROG[id]=s.box>=3?'known':'some';saveProg()}
-function srsNg(id){const s=srsOf(id);s.seen++;s.ng++;s.streak=0;s.box=0;s.last=Date.now();s.due=0;if(PROG[id]==='known')PROG[id]='some';saveProg()}
-function srsMark(id,v){const s=srsOf(id);s.box=v==='known'?3:v==='some'?1:0;s.due=v==='unknown'?0:Date.now()+INT[s.box]*DAY;saveProg()}
-const dueCount=()=>DATA.verbs.filter(v=>isDue(v.id)).length;
+function srsNg(id){const s=srsOf(id);s.seen++;s.ng++;s.streak=0;s.box=0;s.last=Date.now();s.due=s.last;if(PROG[id]==='known')PROG[id]='some';saveProg()}
+function srsMark(id,v){const s=srsOf(id);s.box=v==='known'?3:v==='some'?1:0;s.due=v==='unknown'?Date.now():Date.now()+INT[s.box]*DAY;saveProg()}
 
 /* ============ 關卡 ============ */
 const SN=15;
@@ -133,15 +116,21 @@ const statusOf=id=>PROG[id]==='known'?'known':PROG[id]==='some'?'some':'unknown'
 function fam(i){const v=stageVerbs(i);return{f:v.filter(x=>PROG[x.id]==='some'||PROG[x.id]==='known').length,t:v.length}}
 function unlocked(i){if(i<=0)return true;if(MANUAL[i])return true;const p=fam(i-1);return unlocked(i-1)&&p.t>0&&p.f*5>=p.t*4}
 const unSet=()=>new Set([...Array(stageCount()).keys()].filter(unlocked));
+const dueVerbs=()=>DATA.verbs.filter((v,i)=>unlocked(Math.floor(i/SN))&&isDue(v.id));
+const dueCount=()=>dueVerbs().length;
 function refresh(){let c=false;for(let i=1;i<stageCount();i++)if(!MANUAL[i]&&unlocked(i)){MANUAL[i]=true;c=true}if(c)LS.set('k2_unlock',MANUAL)}
 function clamp(){STAGE=Number(STAGE)||0;if(STAGE<0||STAGE>=stageCount()||!unlocked(STAGE))STAGE=0}
 function stageBar(){const el=$('#stagebar');if(!el)return;clamp();const n=stageCount();
- const chips=[...Array(n).keys()].map(i=>`<button class="chip${i===STAGE?' on':''}${unlocked(i)?'':' locked'}" data-act="stage" data-st="${i}">${unlocked(i)?'':'🔒 '}第 ${i+1} 關 (${stageRange(i)})</button>`).join('');
+ const chips=[...Array(n).keys()].map(i=>`<button class="chip${i===STAGE?' on':''}${unlocked(i)?'':' locked'}" data-act="stage" data-st="${i}" aria-label="${unlocked(i)?'':'尚未解鎖，'}第 ${i+1} 關，題目 ${stageRange(i)}" title="第 ${i+1} 關（${stageRange(i)}）"><span class="chip-title">${unlocked(i)?'':'🔒 '}第 ${i+1} 關</span><small>${stageRange(i)}</small></button>`).join('');
+ const options=[...Array(n).keys()].map(i=>`<option value="${i}"${i===STAGE?' selected':''}>${unlocked(i)?'':'🔒 '}第 ${i+1} 關（${stageRange(i)}）</option>`).join('');
+ const navigation=n<=4?`<div class="stages">${chips}</div>`:`<div class="stage-select"><label for="stageSelect">選擇關卡</label><select id="stageSelect" aria-label="選擇關卡">${options}</select></div>`;
  const{f,t}=fam(STAGE),pct=t?Math.round(f/t*100):0,nx=STAGE+1;
  let right=nx<n?(unlocked(nx)?`<span>第 ${nx+1} 關已解鎖</span>`:`<button class="small" data-act="unlock" data-st="${nx}">提前解鎖第 ${nx+1} 關</button>`):'';
  let left=`熟悉度 ${f}/${t}（${pct}%）`;
  if(nx<n&&!unlocked(nx))left+=`・達 80% 解鎖（還差 ${Math.max(0,Math.ceil(t*.8)-f)} 個）`;
- el.innerHTML=`<div class="stages">${chips}</div><div class="stnote"><span>${left}</span>${right}</div><div class="bar"><i style="width:${pct}%"></i></div>`}
+ el.innerHTML=`${navigation}<div class="stnote"><span>${left}</span>${right}</div><div class="bar"><i style="width:${pct}%"></i></div>`}
+function selectStage(i,select){if(!unlocked(i)){if(confirm(`第 ${i+1} 關尚未解鎖，要提前解鎖嗎？`)){MANUAL[i]=true;LS.set('k2_unlock',MANUAL);toast(`已提前解鎖第 ${i+1} 關`);stageBar()}else if(select)select.value=STAGE;return}
+ if(i===STAGE)return;STAGE=i;LS.set('k2_stage',STAGE);resetSession();render(true)}
 function markVerb(v,val){const b=unSet();PROG[v.id]=val;srsMark(v.id,val);
  const nw=[...unSet()].filter(i=>!b.has(i));refresh();sfx(nw.length?'win':'tick');
  toast(nw.length?`🎉 第 ${nw[0]+1} 關已解鎖！`:({known:'已標記為已記熟 🟢',some:'已標記為有點熟 🟡',unknown:'已標記為還不熟 🔴'})[val]);stageBar()}
@@ -357,5 +346,6 @@ $('#btnZip').onclick=async()=>{const btn=$('#btnZip');btn.disabled=true;setMsg('
   setMsg('下載離線包失敗：'+(e&&e.message?e.message:'未知錯誤'),'err');
  }finally{btn.disabled=false}};
 
-registerAction('stage',b=>{const i=+b.dataset.st;if(!unlocked(i)){if(confirm(`第 ${i+1} 關尚未解鎖，要提前解鎖嗎？`)){MANUAL[i]=true;LS.set('k2_unlock',MANUAL);toast(`已提前解鎖第 ${i+1} 關`);stageBar()}return}if(i===STAGE)return;STAGE=i;LS.set('k2_stage',STAGE);resetSession();render(true)});
+registerAction('stage',b=>selectStage(+b.dataset.st));
+document.addEventListener('change',e=>{const s=e.target.closest('#stageSelect');if(s)selectStage(+s.value,s)});
 registerAction('unlock',b=>{const i=+b.dataset.st;MANUAL[i]=true;LS.set('k2_unlock',MANUAL);toast(`已提前解鎖第 ${i+1} 關`);sfx('win');stageBar()});

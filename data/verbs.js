@@ -3772,7 +3772,7 @@ window.JVT_BANK = {
 			]
 		},
 		{
-			title: "週末的約會",
+			title: "週末的相聚",
 			steps: [
 				{
 					emoji: "⏰",
@@ -3785,26 +3785,26 @@ window.JVT_BANK = {
 						"起きる",
 						"寝る",
 						"帰る",
-						"出る"
+						"来る"
 					],
 					zh: "早上七點起床。",
 					romaji: "Asa shichiji ni okimashita."
 				},
 				{
 					emoji: "🤝",
-					sentence_jp: "駅で友達に会いました。",
-					blank_sentence: "駅で友達に＿＿＿。",
-					target_kanji: "会う",
-					dict_form: "会う",
-					used_form: "会いました",
+					sentence_jp: "朝、友達が家に来ました。",
+					blank_sentence: "朝、友達が家に＿＿＿。",
+					target_kanji: "来る",
+					dict_form: "来る",
+					used_form: "来ました",
 					options: [
-						"会う",
-						"待つ",
-						"話す",
-						"行く"
+						"来る",
+						"行く",
+						"帰る",
+						"起きる"
 					],
-					zh: "在車站見了朋友。",
-					romaji: "Eki de tomodachi ni aimashita."
+					zh: "早上，朋友來我家了。",
+					romaji: "Asa, tomodachi ga uchi ni kimashita."
 				},
 				{
 					emoji: "🗣️",
@@ -3824,8 +3824,8 @@ window.JVT_BANK = {
 				},
 				{
 					emoji: "📚",
-					sentence_jp: "新しい本を買いました。",
-					blank_sentence: "新しい本を＿＿＿。",
+					sentence_jp: "一緒に駅前の店で、新しい本を買いました。",
+					blank_sentence: "一緒に駅前の店で、新しい本を＿＿＿。",
 					target_kanji: "買う",
 					dict_form: "買う",
 					used_form: "買いました",
@@ -3835,8 +3835,8 @@ window.JVT_BANK = {
 						"読む",
 						"書く"
 					],
-					zh: "買了新書。",
-					romaji: "Atarashii hon o kaimashita."
+					zh: "一起在車站前的店買了新書。",
+					romaji: "Issho ni ekimae no mise de, atarashii hon o kaimashita."
 				},
 				{
 					emoji: "🍱",
@@ -3848,7 +3848,7 @@ window.JVT_BANK = {
 					options: [
 						"食べる",
 						"飲む",
-						"作る",
+						"行く",
 						"見る"
 					],
 					zh: "一起吃了午餐。",
@@ -3865,7 +3865,7 @@ window.JVT_BANK = {
 						"帰る",
 						"行く",
 						"来る",
-						"出る"
+						"起きる"
 					],
 					zh: "六點回家了。",
 					romaji: "Rokuji ni ie e kaerimashita."
@@ -3873,204 +3873,280 @@ window.JVT_BANK = {
 			]
 		},
 		{
-			title: "忙碌的早晨",
+			title: "公園への小旅行",
 			steps: [
 				{
 					emoji: "☕",
-					sentence_jp: "コーヒーを飲みました。",
-					blank_sentence: "コーヒーを＿＿＿。",
-					target_kanji: "飲む",
-					dict_form: "飲む",
-					used_form: "飲みました",
+					sentence_jp: "朝、駅で友達に会いました。",
+					blank_sentence: "朝、駅で友達に＿＿＿。",
+					target_kanji: "会う",
+					dict_form: "会う",
+					used_form: "会いました",
 					options: [
-						"飲む",
-						"食べる",
-						"作る",
-						"買う"
+						"会う",
+						"待つ",
+						"持つ",
+						"取る"
 					],
-					zh: "喝了咖啡。",
-					romaji: "Koohii o nomimashita."
+					zh: "早上在車站見了朋友。",
+					romaji: "Asa, eki de tomodachi ni aimashita."
 				},
 				{
 					emoji: "📺",
-					sentence_jp: "ニュースを見ました。",
-					blank_sentence: "ニュースを＿＿＿。",
-					target_kanji: "見る",
-					dict_form: "見る",
-					used_form: "見ました",
+					sentence_jp: "駅でバスを待ちました。",
+					blank_sentence: "駅でバスを＿＿＿。",
+					target_kanji: "待つ",
+					dict_form: "待つ",
+					used_form: "待ちました",
 					options: [
-						"見る",
-						"聞く",
-						"読む",
-						"話す"
+						"待つ",
+						"持つ",
+						"取る",
+						"会う"
 					],
-					zh: "看了新聞。",
-					romaji: "Nyuusu o mimashita."
+					zh: "在車站等了公車。",
+					romaji: "Eki de basu o machimashita."
 				},
 				{
 					emoji: "🚪",
-					sentence_jp: "八時に家を出ました。",
-					blank_sentence: "八時に家を＿＿＿。",
-					target_kanji: "出る",
-					dict_form: "出る",
-					used_form: "出ました",
-					options: [
-						"出る",
-						"入る",
-						"帰る",
-						"行く"
-					],
-					zh: "八點出了門。",
-					romaji: "Hachiji ni ie o demashita."
-				},
-				{
-					emoji: "🚃",
-					sentence_jp: "電車に乗りました。",
-					blank_sentence: "電車に＿＿＿。",
+					sentence_jp: "バスに乗りました。",
+					blank_sentence: "バスに＿＿＿。",
 					target_kanji: "乗る",
 					dict_form: "乗る",
 					used_form: "乗りました",
 					options: [
 						"乗る",
 						"降りる",
-						"待つ",
+						"歩く",
 						"走る"
 					],
-					zh: "搭了電車。",
-					romaji: "Densha ni norimashita."
+					zh: "搭了公車。",
+					romaji: "Basu ni norimashita."
+				},
+				{
+					emoji: "🚃",
+					sentence_jp: "公園の前でバスを降りました。",
+					blank_sentence: "公園の前でバスを＿＿＿。",
+					target_kanji: "降りる",
+					dict_form: "降りる",
+					used_form: "降りました",
+					options: [
+						"降りる",
+						"乗る",
+						"入る",
+						"出る"
+					],
+					zh: "在公園前下了公車。",
+					romaji: "Kouen no mae de basu o orimashita."
 				},
 				{
 					emoji: "📍",
-					sentence_jp: "九時に会社に着きました。",
-					blank_sentence: "九時に会社に＿＿＿。",
-					target_kanji: "着く",
-					dict_form: "着く",
-					used_form: "着きました",
+					sentence_jp: "公園の門を開けました。",
+					blank_sentence: "公園の門を＿＿＿。",
+					target_kanji: "開ける",
+					dict_form: "開ける",
+					used_form: "開けました",
 					options: [
-						"着く",
-						"行く",
-						"来る",
+						"開ける",
+						"閉める",
+						"入る",
 						"出る"
 					],
-					zh: "九點到了公司。",
-					romaji: "Kuji ni kaisha ni tsukimashita."
+					zh: "打開了公園的門。",
+					romaji: "Kouen no mon o akemashita."
 				},
 				{
 					emoji: "💼",
-					sentence_jp: "今日よく働きました。",
-					blank_sentence: "今日よく＿＿＿。",
-					target_kanji: "働く",
-					dict_form: "働く",
-					used_form: "働きました",
+					sentence_jp: "門を通って、公園の中に入りました。",
+					blank_sentence: "門を通って、公園の中に＿＿＿。",
+					target_kanji: "入る",
+					dict_form: "入る",
+					used_form: "入りました",
 					options: [
-						"働く",
-						"休む",
-						"遊ぶ",
-						"寝る"
+						"入る",
+						"出る",
+						"開ける",
+						"閉める"
 					],
-					zh: "今天很努力地工作了。",
-					romaji: "Kyou yoku hatarakimashita."
+					zh: "穿過門，進入了公園。",
+					romaji: "Mon o tootte, kouen no naka ni hairimashita."
+				},
+				{
+					emoji: "🌳",
+					sentence_jp: "公園の中をゆっくり歩きました。",
+					blank_sentence: "公園の中をゆっくり＿＿＿。",
+					target_kanji: "歩く",
+					dict_form: "歩く",
+					used_form: "歩きました",
+					options: [
+						"歩く",
+						"走る",
+						"待つ",
+						"持つ"
+					],
+					zh: "在公園裡慢慢走了。",
+					romaji: "Kouen no naka o yukkuri arukimashita."
 				}
 			]
 		},
 		{
-			title: "學習日",
+			title: "歌の発表会",
 			steps: [
 				{
 					emoji: "📝",
-					sentence_jp: "先生に日本語を習いました。",
-					blank_sentence: "先生に日本語を＿＿＿。",
+					sentence_jp: "先生に日本の歌を習いました。",
+					blank_sentence: "先生に日本の歌を＿＿＿。",
 					target_kanji: "習う",
 					dict_form: "習う",
 					used_form: "習いました",
 					options: [
 						"習う",
 						"教える",
-						"話す",
-						"聞く"
+						"遊ぶ",
+						"言う"
 					],
-					zh: "跟老師學了日語。",
-					romaji: "Sensei ni nihongo o naraimashita."
+					zh: "跟老師學了日本歌曲。",
+					romaji: "Sensei ni nihon no uta o naraimashita."
 				},
 				{
 					emoji: "📖",
-					sentence_jp: "漢字の本を読みました。",
-					blank_sentence: "漢字の本を＿＿＿。",
-					target_kanji: "読む",
-					dict_form: "読む",
-					used_form: "読みました",
+					sentence_jp: "先生は「青いシャツを着てください」と言いました。",
+					blank_sentence: "先生は「青いシャツを着てください」と＿＿＿。",
+					target_kanji: "言う",
+					dict_form: "言う",
+					used_form: "言いました",
 					options: [
-						"読む",
-						"書く",
-						"見る",
-						"買う"
+						"言う",
+						"思う",
+						"知る",
+						"呼ぶ"
 					],
-					zh: "讀了漢字書。",
-					romaji: "Kanji no hon o yomimashita."
+					zh: "老師說：「請穿上藍色襯衫。」",
+					romaji: "Sensei wa 'aoi shatsu o kite kudasai' to iimashita."
 				},
 				{
 					emoji: "✍️",
-					sentence_jp: "ノートに漢字を書きました。",
-					blank_sentence: "ノートに漢字を＿＿＿。",
-					target_kanji: "書く",
-					dict_form: "書く",
-					used_form: "書きました",
+					sentence_jp: "友達は舞台の前で元気に立っていました。",
+					blank_sentence: "友達は舞台の前で元気に＿＿＿いました。",
+					target_kanji: "立つ",
+					dict_form: "立つ",
+					used_form: "立って",
 					options: [
-						"書く",
-						"読む",
-						"見る",
-						"取る"
+						"立つ",
+						"座る",
+						"住む",
+						"泳ぐ"
 					],
-					zh: "在筆記本上寫了漢字。",
-					romaji: "Nooto ni kanji o kakimashita."
+					zh: "朋友精神地站在舞台前。",
+					romaji: "Tomodachi wa butai no mae de genki ni tatte imashita."
 				},
 				{
 					emoji: "💡",
-					sentence_jp: "意味が分かりました。",
-					blank_sentence: "意味が＿＿＿。",
-					target_kanji: "分かる",
-					dict_form: "分かる",
-					used_form: "分かりました",
+					sentence_jp: "休憩中、みんなで庭で遊びました。",
+					blank_sentence: "休憩中、みんなで庭で＿＿＿。",
+					target_kanji: "遊ぶ",
+					dict_form: "遊ぶ",
+					used_form: "遊びました",
 					options: [
-						"分かる",
-						"知る",
-						"思う",
-						"言う"
+						"遊ぶ",
+						"泳ぐ",
+						"住む",
+						"洗う"
 					],
-					zh: "明白了意思。",
-					romaji: "Imi ga wakarimashita."
+					zh: "休息時，大家在院子裡玩了。",
+					romaji: "Kyuukeichuu, minna de niwa de asobimashita."
 				},
 				{
 					emoji: "👩‍🏫",
-					sentence_jp: "友達に教えてあげました。",
-					blank_sentence: "友達に＿＿＿あげました。",
+					sentence_jp: "友達に歌を教えました。",
+					blank_sentence: "友達に歌を＿＿＿。",
 					target_kanji: "教える",
 					dict_form: "教える",
-					used_form: "教えて",
+					used_form: "教えました",
 					options: [
 						"教える",
 						"習う",
-						"呼ぶ",
-						"待つ"
+						"言う",
+						"呼ぶ"
 					],
-					zh: "教了朋友。",
-					romaji: "Tomodachi ni oshiete agemashita."
+					zh: "教了朋友唱歌。",
+					romaji: "Tomodachi ni uta o oshiemashita."
 				},
 				{
 					emoji: "🍵",
-					sentence_jp: "少し休みました。",
-					blank_sentence: "少し＿＿＿。",
-					target_kanji: "休む",
-					dict_form: "休む",
-					used_form: "休みました",
+					sentence_jp: "練習のあとで、手を洗いました。",
+					blank_sentence: "練習のあとで、手を＿＿＿。",
+					target_kanji: "洗う",
+					dict_form: "洗う",
+					used_form: "洗いました",
 					options: [
-						"休む",
-						"働く",
-						"寝る",
-						"遊ぶ"
+						"洗う",
+						"泳ぐ",
+						"切る",
+						"住む"
 					],
-					zh: "休息了一下。",
-					romaji: "Sukoshi yasumimashita."
+					zh: "練習後洗了手。",
+					romaji: "Renshuu no ato de, te o araimashita."
+				}
+			]
+		},
+		{
+			title: "文化祭の発表",
+			steps: [
+				{
+					emoji: "🏫",
+					sentence_jp: "朝、文化祭の会場に着きました。",
+					blank_sentence: "朝、文化祭の会場に＿＿＿。",
+					target_kanji: "着く",
+					dict_form: "着く",
+					used_form: "着きました",
+					options: ["着く", "する", "分かる", "押す"],
+					zh: "早上到了文化祭會場。",
+					romaji: "Asa, bunkasai no kaijou ni tsukimashita."
+				},
+				{
+					emoji: "🎤",
+					sentence_jp: "みんなで歌の発表をしました。",
+					blank_sentence: "みんなで歌の発表を＿＿＿。",
+					target_kanji: "する",
+					dict_form: "する",
+					used_form: "しました",
+					options: ["する", "着く", "歌う", "押す"],
+					zh: "大家一起舉辦了歌曲發表會。",
+					romaji: "Minna de uta no happyou o shimashita."
+				},
+				{
+					emoji: "🔘",
+					sentence_jp: "発表の前にスイッチを押しました。",
+					blank_sentence: "発表の前にスイッチを＿＿＿。",
+					target_kanji: "押す",
+					dict_form: "押す",
+					used_form: "押しました",
+					options: ["押す", "着く", "する", "歌う"],
+					zh: "發表前按下了開關。",
+					romaji: "Happyou no mae ni suicchi o oshimashita."
+				},
+				{
+					emoji: "🎶",
+					sentence_jp: "ステージで友達と歌を歌いました。",
+					blank_sentence: "ステージで友達と歌を＿＿＿。",
+					target_kanji: "歌う",
+					dict_form: "歌う",
+					used_form: "歌いました",
+					options: ["歌う", "する", "分かる", "着く"],
+					zh: "在舞台上和朋友一起唱了歌。",
+					romaji: "Suteeji de tomodachi to uta o utaimashita."
+				},
+				{
+					emoji: "💡",
+					sentence_jp: "練習の成果がよく分かりました。",
+					blank_sentence: "練習の成果がよく＿＿＿。",
+					target_kanji: "分かる",
+					dict_form: "分かる",
+					used_form: "分かりました",
+					options: ["分かる", "する", "押す", "歌う"],
+					zh: "我明白了練習的成果。",
+					romaji: "Renshuu no seika ga yoku wakarimashita."
 				}
 			]
 		}

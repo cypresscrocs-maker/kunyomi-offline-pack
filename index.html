@@ -7,9 +7,10 @@
   <title>いらすとや風 訓讀動詞・音漢字訓練器</title><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="css/style.css">
 </head>
 <body><div class="wrap">
-  <header><div class="brand"><div class="mascot"><span class="mascot-icon" aria-hidden="true">訓</span></div><div style="min-width:0"><h1>訓讀動詞・音漢字訓練</h1><p class="sub">動作插畫版</p></div></div>
+  <div id="topPanel"><header><div class="brand"><div class="mascot"><span class="mascot-icon" aria-hidden="true">訓</span></div><div style="min-width:0"><h1>訓讀動詞・音漢字訓練</h1><p class="sub">動作插畫版</p></div></div>
     <div class="tools"><div class="seg" id="fsSeg"><span class="seglbl">字體</span><button data-f="s">小</button><button data-f="m">中</button><button data-f="l">大</button></div><button class="small on" id="artTog" aria-pressed="true" title="插圖動作開關">🎬 動畫</button><button class="small" id="settingsBtn" aria-haspopup="dialog" aria-controls="settingsModal">⚙ 設定</button><button class="small primary" id="btnPwaInstall" hidden title="安裝為獨立 App">📲 安裝 App</button></div>
-  </header><div class="banner" id="banner" hidden></div><div class="banner" id="offlineBanner" hidden>📴 目前為離線模式 — 正使用本機離線快取與題庫運作</div><div class="stagebar" id="stagebar"></div>
+  </header><div class="banner" id="banner" hidden></div><div class="banner" id="offlineBanner" hidden>📴 目前為離線模式 — 正使用本機離線快取與題庫運作</div><div class="stagebar" id="stagebar"></div></div>
+  <button class="top-collapse-toggle" id="topPanelToggle" data-act="topPanel" type="button" aria-controls="topPanel" aria-expanded="true" aria-label="收起上方工具與關卡" title="收起上方工具與關卡"><span class="top-collapse-icon" aria-hidden="true">▲</span><span class="top-collapse-hint" aria-hidden="true" hidden>點此展開上方工具與關卡</span><span class="sr">收起上方工具與關卡</span></button>
   <nav class="tabs" id="tabs" aria-label="學習模式"><button data-t="1" class="active">聽音辨漢字</button><button data-t="2">連貫故事</button><button data-t="3">聽音想字</button><button data-t="4">看字想音</button><button data-t="5">📊 統計</button></nav><main id="view"></main>
   <div class="foot"><span class="kbd">Space</span>重播・<span class="kbd">1–4</span>作答・<span class="kbd">Enter</span>下一題・<span class="kbd">?</span>快捷鍵</div>
 </div><div id="dialogs"></div><div id="toast" role="status"></div><div class="sr" aria-live="polite" id="live"></div>

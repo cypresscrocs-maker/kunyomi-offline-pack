@@ -43,13 +43,13 @@ function playNextKana(){if(kanaPlaybackActive)return;
   return}
  settleKanaPlaybackWaiters()}
 function animateKanaPlayback(text,rate,duration){const target=String(text||'').trim();if(!target)return;
- const kanaNode=$$('.kana-answer').find(el=>el.textContent===target);
+ const kanaNode=$$('.kana-answer').find(el=>el.textContent===target||el.dataset.speech===target);
  const sentenceNode=kanaNode?null:$$('.sentence').find(el=>el.textContent===target);
  const mark=sentenceNode&&sentenceNode.querySelector('mark[data-start]');
  const node=kanaNode||mark;if(!node)return;
- const spans=Array.from(node.children),displayText=kanaNode?target:mark.textContent;
+ const spans=Array.from(node.children),displayText=spans.map(span=>span.textContent).join('');
  const count=Array.from(target).length;
- if(spans.length!==Array.from(displayText).length||!count)return;
+ if(!spans.length||spans.length!==Array.from(displayText).length||!count)return;
  const run=kanaPlaybackId;
  spans.forEach(span=>kanaPlaybackQueue.push({span,run}));
  playNextKana()}

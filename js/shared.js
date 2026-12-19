@@ -8,7 +8,15 @@ const ART_IMAGE_PATHS={
  meet:'img/v_017_au_small.jpg',make:'img/v_018_tsukuru_small.jpg',use:'img/v_019_tsukau_small.jpg',
  wait:'img/v_020_matsu_small.jpg',hold:'img/v_021_motsu_small.jpg',take:'img/v_022_toru_small.jpg',
  open:'img/v_023_akeru_small.jpg',close:'img/v_024_shimeru_small.jpg',enter:'img/v_025_hairu_small.jpg',
- exit:'img/v_026_deru_small.jpg',board:'img/v_027_noru_small.jpg',alight:'img/v_028_oriru_small.jpg'
+ exit:'img/v_026_deru_small.jpg',board:'img/v_027_noru_small.jpg',alight:'img/v_028_oriru_small.jpg',
+ walk:'img/v_029_aruku_small.jpg',run:'img/v_030_hashiru_small.jpg',play:'img/v_031_asobu_small.jpg',
+ say:'img/v_032_iu_small.jpg',think:'img/v_033_omou_small.jpg',know:'img/v_034_shiru_small.jpg',
+ stand:'img/v_035_tatsu_small.jpg',sit:'img/v_036_suwaru_small.jpg',live:'img/v_037_sumu_small.jpg',
+ swim:'img/v_038_oyogu_small.jpg',wash:'img/v_039_arau_small.jpg',teach:'img/v_040_oshieru_small.jpg',
+ learn:'img/v_041_narau_small.jpg',call:'img/v_042_yobu_small.jpg',die:'img/v_043_shinu_small.jpg',
+ cut:'img/v_044_kiru_small.jpg',wear:'img/v_045_kiru_small.jpg',arrive:'img/v_046_tsuku_small.jpg',
+ task:'img/v_047_suru_small.jpg',understand:'img/v_048_wakaru_small.jpg',sing:'img/v_049_utau_small.jpg',
+ push:'img/v_050_osu_small.jpg'
 };
 function artImageSrc(v){
  const art=String(v&&v.art||'').trim();
@@ -129,5 +137,5 @@ function registerAction(name,fn){ACTIONS[name]=fn}
 function runAction(name,button,event){const fn=ACTIONS[name];if(fn)fn(button||null,event||null)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;runAction(b.dataset.act,b,e)});
 
-function resetSession(){stop();q1=null;popNext=false;SES1={n:0,ok:0,wrong:[]};DRILL=[];SUM1=false;
+function resetSession(){stop();q1=null;popNext=false;SES1={n:0,ok:0,wrong:[]};DRILL=[];SUM1=false;Q1USED=new Set();Q1SKIPPED=new Set();REQUEUE=[];FREEPRACTICE=false;
  s2=newS2(0);s3={idx:0,reveal:false,def:false};s4={idx:0,reveal:false,def:false,syl:false};CAP={key:'',A:false,B:false,C:false}}
