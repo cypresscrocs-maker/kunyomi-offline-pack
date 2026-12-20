@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F7F2E4">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" id="themeMeta" content="#F7F2E4">
+  <script>try{var _t=JSON.parse(localStorage.getItem('k2_theme')||'"auto"'),_d=_t==='dark'||(_t!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(_d){document.documentElement.classList.add('dark');document.getElementById('themeMeta').setAttribute('content','#1F1B18')}}catch(e){}</script>
   <meta name="description" content="純靜態離線版日語訓讀動詞與音漢字訓練器，包含動作插圖、連貫故事、聽寫拼字與 SRS 複習統計。">
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="訓讀動詞">
-  <title>いらすとや風 訓讀動詞・音漢字訓練器</title><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="css/style.css">
+  <title>訓讀動詞・音漢字訓練器</title><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="css/style.css">
 </head>
 <body><div class="wrap">
-  <div id="topPanel"><header><div class="brand"><div class="mascot"><span class="mascot-icon" aria-hidden="true">訓</span></div><div style="min-width:0"><h1>訓讀動詞・音漢字訓練</h1><p class="sub">動作插畫版</p></div></div>
+  <div id="topPanel"><header><div class="brand"><div class="mascot"><img src="icon-192.png" width="42" height="42" alt="訓讀動詞訓練器" style="display:block;width:42px;height:42px;object-fit:cover;border-radius:12px"></div><div style="min-width:0"><h1>訓讀動詞・音漢字訓練</h1><p class="sub">動作插畫版</p></div></div>
     <div class="tools"><div class="seg" id="fsSeg"><span class="seglbl">字體</span><button data-f="s">小</button><button data-f="m">中</button><button data-f="l">大</button></div><button class="small on" id="artTog" aria-pressed="true" title="插圖動作開關">🎬 動畫</button><button class="small" id="settingsBtn" aria-haspopup="dialog" aria-controls="settingsModal">⚙ 設定</button><button class="small primary" id="btnPwaInstall" hidden title="安裝為獨立 App">📲 安裝 App</button></div>
   </header><div class="banner" id="banner" hidden></div><div class="banner" id="offlineBanner" hidden>📴 目前為離線模式 — 正使用本機離線快取與題庫運作</div><div class="stagebar" id="stagebar"></div></div>
   <button class="top-collapse-toggle" id="topPanelToggle" data-act="topPanel" type="button" aria-controls="topPanel" aria-expanded="true" aria-label="收起上方工具與關卡" title="收起上方工具與關卡"><span class="top-collapse-icon" aria-hidden="true">▲</span><span class="top-collapse-hint" aria-hidden="true" hidden>點此展開上方工具與關卡</span><span class="sr">收起上方工具與關卡</span></button>

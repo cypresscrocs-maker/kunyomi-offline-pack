@@ -156,8 +156,8 @@ function pickW(pool){if(!pool.length)return null;
  for(let i=0;i<pool.length;i++){r-=w[i];if(r<=0)return pool[i]}return pool[pool.length-1]}
 
 const importDialogHtml=`
-<div class="modal" id="modal"><div class="card">
-  <h1 style="margin-bottom:8px">題庫與備份</h1>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="card">
+  <h1 id="modalTitle" style="margin-bottom:8px">題庫與備份</h1>
   <p class="hint" id="srcInfo" style="text-align:left;margin-bottom:8px"></p>
   <p class="hint" style="text-align:left">匯入一律先<b>預覽</b>再選<b>合併</b>或<b>取代</b>；去重依「ID＋漢字＋讀音」，兩種模式都保留學習進度；取代與還原會自動備份可復原。資料僅存於本機瀏覽器。<br>動詞可選填 <code>art</code>、<code>kanji_assoc</code>、<code>collocations</code>、<code>group</code>、<code>jp_def_zh</code>、<code>jp_def_romaji</code>。</p>
   <div class="imode">
@@ -167,16 +167,21 @@ const importDialogHtml=`
   <div class="row" style="justify-content:flex-start;margin-top:0">
     <button class="small" id="btnFile">📁 匯入 .json</button>
     <button class="small" id="btnExport">💾 匯出備份</button>
-    <button class="small" id="btnExportJs">📄 匯出 verbs.js</button>
-    <button class="small primary" id="btnZip">📦 下載離線包 (.zip)</button>
     <button class="small" id="btnUndo" disabled>↩ 復原上一版</button>
     <input type="file" id="fileIn" accept=".json,application/json" multiple hidden>
   </div>
+  <details class="answer-more settings-dev">
+    <summary>🛠 開發者匯出與範例工具</summary>
+    <div class="row" style="justify-content:flex-start;margin-top:6px">
+      <button class="small" id="btnExportJs">📄 匯出 verbs.js</button>
+      <button class="small primary" id="btnZip">📦 下載離線包 (.zip)</button>
+      <button class="small" id="btnSample">填入範例</button>
+    </div>
+  </details>
   <textarea id="jsonBox" spellcheck="false" placeholder='{"verbs":[...],"stories":[...]}'></textarea>
   <div class="preview" id="previewBox" hidden></div>
   <div class="msg" id="importMsg"></div>
   <div class="row" style="justify-content:flex-end">
-    <button class="small" id="btnSample">填入範例</button>
     <button class="small" id="btnReset">還原預設題庫</button>
     <button class="small" id="btnCancel">關閉</button>
     <button class="small primary" id="btnPreview">預覽並匯入</button>
@@ -310,10 +315,10 @@ function makeZip(entries){const enc=new TextEncoder();
  ev.setUint32(0,0x06054b50,true);ev.setUint16(8,entries.length,true);ev.setUint16(10,entries.length,true);
  ev.setUint32(12,csz,true);ev.setUint32(16,off,true);
  return new Blob([...locals,...centrals,end],{type:'application/zip'})}
-$('#btnExport').onclick=()=>{const payload={app:'irasutoya-kunyomi-trainer',version:9,exported_at:new Date().toISOString(),
+$('#btnExport').onclick=()=>{const payload={app:'kunyomi-trainer',version:9,exported_at:new Date().toISOString(),
  verbs:DATA.verbs,stories:DATA.stories,progress:PROG,srs:SRS,sessions:SESS,settings:{rate:RATE,fontSize:FS,voiceName:VOICE,sfx:SFX,motion:MOTION,ro:S2RO}};
  const d=new Date(),p=n=>String(n).padStart(2,'0');
- const name=`kunyomi-irasutoya-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}.json`;
+ const name=`kunyomi-trainer-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}.json`;
  dlBlob(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),name);
  setMsg(`已匯出 ${DATA.verbs.length} 個動詞、${DATA.stories.length} 個故事、進度與統計（${name}）`,'ok')};
 $('#btnExportJs').onclick=()=>{dlBlob(new Blob([buildVerbsJs()],{type:'application/javascript;charset=utf-8'}),'verbs.js');
@@ -330,6 +335,7 @@ $('#btnZip').onclick=async()=>{const btn=$('#btnZip');btn.disabled=true;setMsg('
    {name:'index.html',data:html},
    {name:'manifest.json',data:await getTxt('manifest.json')},
    {name:'sw.js',data:await getTxt('sw.js')},
+   {name:'icon.svg',data:await getTxt('icon.svg')},
    {name:'icon-192.png',data:png192},
    {name:'icon-512.png',data:png512},
    {name:'data/verbs.js',data:vjs},

@@ -100,7 +100,7 @@ registerAction('m1',b=>{if(M1===b.dataset.m)return;if(q1&&!q1.answered&&!DRILL.l
 registerAction('tile',b=>{const a=$('#ans');if(!a||!q1)return;a.value=romaToKana(a.value).kana+b.dataset.t;q1.typed=a.value;const f=$('#fb');if(f)f.textContent=''});
 registerAction('bk',()=>{const a=$('#ans');if(!a||!q1)return;a.value=Array.from(a.value).slice(0,-1).join('');q1.typed=a.value});registerAction('clr',()=>{const a=$('#ans');if(!a||!q1)return;a.value='';q1.typed='';const f=$('#fb');if(f)f.textContent=''});registerAction('chk',()=>checkDict());
 registerAction('giveup',()=>{if(!q1||q1.answered)return;q1.typed=q1.verb.kana;ansQ1(false,true);renderTab1(false);say(vSp(q1.verb))});registerAction('next',()=>nextQ1());registerAction('skip',()=>skipQ1());
-registerAction('cont',()=>{SES1={n:0,ok:0,wrong:[]};DRILL=[];Q1USED=new Set();Q1SKIPPED=new Set();SUM1=false;newQ1();renderTab1(true)});
+registerAction('cont',()=>{SES1={n:0,ok:0,wrong:[]};DRILL=[];Q1USED=new Set();Q1SKIPPED=new Set();REQUEUE=[];SUM1=false;newQ1();renderTab1(true)});
 registerAction('drill',()=>{DRILL=uniq(SES1.wrong);SES1={n:0,ok:0,wrong:[]};Q1USED=new Set();Q1SKIPPED=new Set();SUM1=false;newQ1();renderTab1(true)});
 registerAction('freePractice',()=>{FREEPRACTICE=true;SES1={n:0,ok:0,wrong:[]};DRILL=[];Q1USED=new Set();Q1SKIPPED=new Set();REQUEUE=[];SUM1=false;newQ1();renderTab1(true)});
 registerAction('exitFree',()=>{FREEPRACTICE=false;SES1={n:0,ok:0,wrong:[]};DRILL=[];Q1USED=new Set();Q1SKIPPED=new Set();REQUEUE=[];SUM1=false;newQ1();renderTab1(false)});

@@ -125,8 +125,9 @@ const stTxt=s=>s==='known'?'🟢 已記熟':s==='some'?'🟡 有點熟':'🔴 �
 const mkBtns=s=>`<div class="row mk"><button class="mk-no ${s==='unknown'?'on':''}" data-act="mark" data-v="unknown">🔴 還不熟</button>
  <button class="mk-some ${s==='some'?'on':''}" data-act="mark" data-v="some">🟡 有點熟</button>
  <button class="mk-yes ${s==='known'?'on':''}" data-act="mark" data-v="known">🟢 已記熟</button></div>`;
-function extraInfo(v,key,o){o=o||{};
- return`<details class="answer-more"><summary>📚 更多學習內容</summary>${pairHtml(v)}${caps(v,key)}
+const MORE_OPEN=Object.create(null);
+function extraInfo(v,key,o){o=o||{};const open=!!MORE_OPEN[key];
+ return`<details class="answer-more" data-more-key="${esc(key)}"${open?' open':''}><summary>📚 更多學習內容</summary>${pairHtml(v)}${caps(v,key)}
  ${o.def&&v.jp_def?`<div class="label">日語解釋</div>${defHtml(v,true,true)}`:''}${o.dialogue?dlgHtml(v):''}</details>`}
 function revealInfo(v,key,o){o=o||{};
  return`<div class="info">${verbInfo(v,o.skipHead)}${o.playRow?playRow+coachHtml:''}${o.marks?mkBtns(statusOf(v.id)):''}${extraInfo(v,key,o)}</div>`}
@@ -206,7 +207,7 @@ function renderTab4(){const view=$('#view');
  ${rev?`<div class="info">${kanaAnswerHtml(v.kana)}<div class="romaji">${esc(v.romaji)}</div><div class="zh">${esc(v.zh)}</div>
  ${playRow}${mkBtns(st)}${verbInfo(v,true)}${extraInfo(v,'4:'+v.id,{def:true,dialogue:true})}</div>`:''}</div>`}
 
-function setFilter(f){if(tab===3){F3=f;LS.set('k2_f3',F3);s3={idx:0,reveal:false,def:false};renderTab3(true)}else if(tab===4){cancelSpeechRecognition();F4=f;LS.set('k2_f4',F4);stop();s4={idx:0,reveal:false,def:false,syl:false};renderTab4()}}
+function setFilter(f){if(tab===3){F3=f;LS.set('k2_f3',F3);s3={idx:0,reveal:false,def:false};renderTab3(true)}else if(tab===4){cancelSpeechRecognition();F4=f;LS.set('k2_f4',F4);stop();s4={idx:0,reveal:false,def:false,syl:false,speechState:'idle',speechText:'',speechCorrect:null,speechMessage:''};renderTab4()}}
 function reveal(){if(tab===3&&CTX.verb&&!s3.reveal){s3.reveal=true;popNext=true;renderTab3(false);say(vSp(CTX.verb))}else if(tab===4&&CTX.verb&&!s4.reveal){cancelSpeechRecognition();const v=CTX.verb;s4.reveal=true;popNext=true;renderTab4();chain([{text:vSp(v),rate:RATE},{pause:1500,note:'🎤 自我確認發音...'},{text:cSp(v),rate:RATE,note:'🔊 固定搭配'}])}}
 function markCur(val){const v=CTX.verb;if(!v)return;markVerb(v,val);if(tab===3){if(!deckOf(F3).some(x=>x.id===v.id)){s3.reveal=false;s3.def=false;renderTab3(true)}else renderTab3(false)}else if(tab===4){if(!deckOf(F4).some(x=>x.id===v.id)){stop();s4.reveal=false;s4.def=false;s4.syl=false;s4.speechState='idle';s4.speechText='';s4.speechCorrect=null;s4.speechMessage=''}renderTab4()}}
 function goCard(d){if(tab===3){s3.idx+=d;s3.reveal=false;s3.def=false;renderTab3(true)}else if(tab===4){cancelSpeechRecognition();stop();s4.idx+=d;s4.reveal=false;s4.def=false;s4.syl=false;s4.speechState='idle';s4.speechText='';s4.speechCorrect=null;s4.speechMessage='';renderTab4()}}
@@ -219,4 +220,5 @@ document.addEventListener('click',e=>{if(tab===4&&(e.target.closest('#tabs butto
  (micRecognition&&!e.target.closest('#view'))))cancelSpeechRecognition()},true);
 document.addEventListener('change',e=>{if(tab===4&&e.target.id==='stageSelect')cancelSpeechRecognition()},true);
 window.addEventListener('jvt:navigate',e=>{const target=+(e.detail||{}).tab;if(tab===4&&target!==4)cancelSpeechRecognition()});
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.matches&&d.matches('details.answer-more[data-more-key]'))MORE_OPEN[d.dataset.moreKey]=d.open},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelSpeechRecognition()});

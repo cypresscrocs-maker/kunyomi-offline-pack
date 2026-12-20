@@ -17,7 +17,7 @@ function syncMotion(){const b=$('#artTog');b.textContent=MOTION?'🎬 動畫':'�
 /* ============ 語音 ============ */
 const HAS=('speechSynthesis'in window)&&typeof window.SpeechSynthesisUtterance!=='undefined';
 const synth=HAS?window.speechSynthesis:null;
-let token=0,jaVoice=null,curA=null,curD=null,vsig='',noJa=false,broken=false,gen=0,spN=0;
+let token=0,jaVoice=null,curA=null,curD=null,vsig='',noJa=false,gen=0,spN=0;
 let kanaPlaybackId=0,kanaPlaybackQueue=[],kanaPlaybackAnimations=[],kanaPlaybackActive=false,kanaPlaybackWaiters=[];
 const syncSp=()=>document.body.classList.toggle('speaking',spN>0);
 function settleKanaPlaybackWaiters(){if(kanaPlaybackActive||kanaPlaybackQueue.length)return;
@@ -62,29 +62,38 @@ function pick(){if(!synth)return;let vs=[];try{vs=synth.getVoices()||[]}catch(e)
  jaVoice=(VOICE&&ja.find(v=>v.name===VOICE))||ja.find(v=>v.lang.replace('_','-')==='ja-JP')||ja[0]||null;
  buildSel(ja);if(!ja.length&&!noJa&&vs.length){noJa=true;toast('此裝置沒有日語語音，改用線上發音（需網路）')}}
 if(synth){pick();if(synth.addEventListener)synth.addEventListener('voiceschanged',pick);else synth.onvoiceschanged=pick;[400,1200,3000].forEach(m=>setTimeout(pick,m))}
-function audio(text,rate,onStart){return new Promise(res=>{const q=encodeURIComponent(text),n=text.length,owner=token;
+function audio(text,rate,onStart){return new Promise(res=>{
+ if(typeof navigator!=='undefined'&&navigator.onLine===false){
+  toast('目前為離線模式，且裝置未提供可用的日語語音；可至系統「文字轉語音」下載日語語音包。');
+  res();return}
+ const q=encodeURIComponent(text),n=text.length,owner=token;
  const urls=['https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ja&q='+q,
  'https://translate.google.com/translate_tts?ie=UTF-8&client=gtx&tl=ja&total=1&idx=0&textlen='+n+'&q='+q,
  'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=ja&q='+q];
  let fin=false,err='';const done=()=>{if(fin)return;fin=true;curA=null;curD=null;res()};
- const tryU=i=>{if(fin)return;if(i>=urls.length){toast('語音無法播放'+(err?'：'+err:'')+'（請確認網路）');done();return}
+ const tryU=i=>{if(fin)return;if(i>=urls.length){toast('語音無法播放'+(err?'：'+err:'')+'（請確認網路，或於系統下載日語離線語音）');done();return}
   const a=new Audio();let mv=false;
   const nx=e=>{if(mv||fin)return;mv=true;err=(e&&(e.name||e.type))||err;try{a.pause()}catch(x){}tryU(i+1)};
   curA=a;curD=done;try{a.referrerPolicy='no-referrer'}catch(x){}a.preload='auto';
   a.onended=()=>{if(!mv)done()};a.onerror=nx;a.onplaying=()=>{a.playbackRate=rate||1;if(owner===token&&onStart)onStart(Number.isFinite(a.duration)?a.duration*1000/(rate||1):0)};
   a.src=urls[i];a.playbackRate=rate||1;a.defaultPlaybackRate=rate||1;
   const p=a.play();if(p&&p.catch)p.catch(nx)};tryU(0)})}
-function raw0(text,rate,onStart){if(!synth||broken||!jaVoice){
- if(synth&&!jaVoice&&!noJa){noJa=true;toast('此裝置沒有日語語音，改用線上發音（需網路）')}
+function raw0(text,rate,onStart){if(!synth||!jaVoice){
+ const offline=typeof navigator!=='undefined'&&navigator.onLine===false;
+ if(synth&&!jaVoice&&!noJa){noJa=true;toast(offline?'目前為離線模式，且此裝置尚未安裝日語語音':'此裝置沒有日語語音，改用線上發音（需網路）')}
  return audio(text,rate,onStart)}
  return new Promise(res=>{const t=token,u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=rate;if(jaVoice)u.voice=jaVoice;
   let st=false,se=false,tm=null;
   const ok=()=>{if(se)return;se=true;clearTimeout(tm);res()};
-  const fail=()=>{if(se)return;se=true;clearTimeout(tm);if(t!==token){res();return}broken=true;try{synth.cancel()}catch(e){}audio(text,rate,onStart).then(res)};
-  tm=setTimeout(()=>{if(!st)fail()},2000);
+  const fail=()=>{if(se)return;se=true;clearTimeout(tm);if(t!==token){res();return}try{synth.cancel()}catch(e){}
+   if(typeof navigator!=='undefined'&&navigator.onLine===false){
+    toast('本機日語語音暫時無回應，且目前為離線模式；請再試一次或確認已下載日語語音包。');
+    res();return}
+   audio(text,rate,onStart).then(res)};
+  tm=setTimeout(()=>{if(!st)fail()},3500);
   u.onstart=()=>{st=true;clearTimeout(tm);if(t===token&&onStart)onStart(0)};u.onend=ok;
   u.onerror=e=>{const r=e&&e.error;(r==='interrupted'||r==='canceled')?ok():fail()};
-  try{synth.resume()}catch(e){}synth.speak(u)})}
+  try{synth.resume()}catch(e){}try{synth.speak(u)}catch(e){fail()}})}
 function raw(text,rate){const g0=gen;spN++;syncSp();let end=false,guard=null;
  const fin=()=>{if(end)return;end=true;clearTimeout(guard);if(g0===gen){spN=Math.max(0,spN-1);syncSp()}};
  guard=setTimeout(fin,15000);
